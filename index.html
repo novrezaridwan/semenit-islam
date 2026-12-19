@@ -1784,8 +1784,8 @@ function renderAuth(){
       <button class="btn" ${off?'disabled':''}>Kirim tautan</button></form>
       <button class="alink" data-amode="masuk">‹ Kembali ke masuk</button>`
     :`<div class="segm" style="margin:0 0 16px"><button data-amode="masuk" class="${m==='masuk'?'on':''}">Masuk</button><button data-amode="daftar" class="${m==='daftar'?'on':''}">Daftar</button></div>
-      <button class="gbtn" id="aG" ${off?'disabled':''}>${IGOOG}${m==='daftar'?'Daftar':'Masuk'} dengan Google</button>
-      <div class="aor"><span>atau dengan email</span></div>
+      ${CFG.googleEnabled?`<button class="gbtn" id="aG" ${off?'disabled':''}>${IGOOG}${m==='daftar'?'Daftar':'Masuk'} dengan Google</button>
+      <div class="aor"><span>atau dengan email</span></div>`:''}
       <form id="aForm" class="dform" novalidate>
        ${m==='daftar'?`<label>Nama<input id="aN" autocomplete="name" maxlength="40" required></label>`:''}
        <label>Email<input id="aE" type="email" autocomplete="email" required></label>
