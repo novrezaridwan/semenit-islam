@@ -306,7 +306,13 @@ button.it:active{background:var(--soft)}
 .pcard{display:flex;align-items:center;gap:14px;padding:18px;border-radius:24px;background:linear-gradient(135deg,#13b57c,#0b7f55);color:#fff;margin:16px 0 12px}
 .pcard .big{width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.2);font-size:21px;font-weight:800;display:grid;place-items:center;flex:none}
 .pcard b{font-size:20px;letter-spacing:-.4px;display:block}
-.pcard button{border:0;background:rgba(255,255,255,.18);color:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;margin-top:6px}
+.pinfo{flex:1;min-width:0}.pinfo small{display:block;font-size:13px;opacity:.88;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px}
+.psync{display:inline-flex;align-items:center;gap:5px;margin-top:6px;font-size:11px;font-weight:800;background:rgba(255,255,255,.18);border-radius:999px;padding:3px 9px}
+.psync::before{content:"";width:6px;height:6px;border-radius:50%;background:#7ef0bf}
+.pedit{flex:none;width:42px;height:42px;border:0;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;display:grid;place-items:center;align-self:flex-start}
+.pedit svg{width:19px;height:19px}
+.logout{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:18px;background:var(--card);box-shadow:var(--sh);color:var(--ink);font-weight:700;font-size:15px;min-height:54px;margin-top:16px}
+.logout svg{width:19px;height:19px}
 .dang{width:100%;border:0;background:none;color:#e03131;font-weight:700;font-size:15px;min-height:52px;margin-top:14px}
 .psec{font-size:12px;font-weight:800;color:var(--mute);padding:14px 10px 6px}
 .pl{width:36px;height:36px;border-radius:50%;background:var(--accs);color:var(--acct);display:grid;place-items:center;flex:none}
@@ -1100,8 +1106,8 @@ function renderProfile(){
     const sess=Object.values(S.log).reduce((a,l)=>a+l.length,0);
     const onA=PN.filter(p=>p!=='Terbit'&&st.notif[p]!=='off').length;
     const onR=Object.values(st.rem).filter(r=>r.on).length;
-    h=`<div class="pcard"><div class="big">${esc(initials(st.name))}</div><div><b>${esc(st.name)}</b><button id="pfEdit">Ubah nama</button></div></div>
-    ${acctCard()}
+    h=`<div class="pcard"><div class="big">${esc(initials(st.name))}</div><div class="pinfo"><b>${esc(st.name)}</b><small>${USER?esc(USER.email||''):'Mode tamu'}</small>${USER?'<span class="psync">Tersinkron</span>':''}</div><button class="pedit" id="pfEdit" aria-label="Ubah nama"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button></div>
+    ${USER?'':acctCard()}
     <div class="stats"><div><b>${streak()}</b><span>Hari beruntun</span></div><div><b>${sess}</b><span>Sesi dzikir</span></div><div><b>${S.tb.all.toLocaleString('id-ID')}</b><span>Total tasbih</span></div></div>
     <div class="gh">Pengaturan</div><div class="grp">
      ${row('','bell','#0e9f6e','Adzan & notifikasi',onA+' dari 5 aktif','Suara Makkah, Madinah, dan lainnya','data-psub="adzan"')}
@@ -1118,6 +1124,7 @@ function renderProfile(){
      ${row('rate','star','#fab005','Beri rating','')}
      ${row('privacy','lock','#495057','Kebijakan privasi','')}
     </div>
+    ${USER?`<button class="logout" data-logout><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 17l-5-5 5-5M5 12h11"/></svg>Keluar dari akun</button>`:''}
     <button class="dang" data-set="reset">Hapus semua data</button>
     <p class="small ver">Semenit Islam · versi 0.2 (prototipe)<br>Konten perlu ditinjau ustadz sebelum rilis</p>`;
   }else{
