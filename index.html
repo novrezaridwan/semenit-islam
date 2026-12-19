@@ -1197,7 +1197,7 @@ function openSet(id,el){
     mount:r=>r.onclick=e=>{const b=e.target.closest('[data-adj]');if(b){const p=b.dataset.adj;st.adj[p]=Math.max(-30,Math.min(30,st.adj[p]+ +b.dataset.d));$('adj-'+p).textContent=(st.adj[p]>0?'+':'')+st.adj[p]+' mnt';upd()}if(e.target.id==='adjOk')closeSheet()}});
   if(id==='src')return openSheet({title:'Sumber konten',html:`<div class="prose"><p>Semua bacaan diambil dari Al-Qur'an dan hadits yang sahih atau hasan, dengan nomor hadits di setiap kartu.</p><ul><li>Teks Al-Qur'an rasm Utsmani dan terjemahan Indonesia: QuranEnc (The Noble Qur'an Encyclopedia), via quran-json, CC-BY-4.0</li><li>Hisnul Muslim, Syaikh Sa'id bin Ali Al-Qahthani</li><li>Shahih Al-Bukhari dan Shahih Muslim</li><li>Sunan Abu Dawud, At-Tirmidzi, An-Nasa'i, Ibnu Majah</li><li>Penilaian derajat hadits merujuk takhrij Syaikh Al-Albani</li></ul><p class="small">Menemukan kekeliruan? Laporkan agar segera diperbaiki.</p></div>`});
   if(id==='privacy')return openSheet({title:'Kebijakan privasi',html:`<div class="prose"><p>Semenit Islam tidak membutuhkan akun. Nama, kota, penanda, dan progres dzikir hanya disimpan di perangkat Anda.</p><p>Lokasi hanya dipakai untuk menghitung jadwal sholat dan arah kiblat, tidak dikirim ke server.</p><p class="small">Teks ini contoh untuk prototipe dan perlu disesuaikan sebelum rilis.</p></div>`});
-  if(id==='share'){const t='Semenit Islam: Al-Qur\'an, jadwal sholat, dzikir, dan doa sesuai sunnah dengan sumber haditsnya.';navigator.clipboard?.writeText(t).then(()=>toast('Teks ajakan tersalin'),()=>toast('Tidak bisa menyalin'));return}
+  if(id==='share')return shareApp('app');
   if(id==='rate')return toast('Rating tersedia setelah rilis di Play Store dan App Store');
   if(id==='reset')return openSheet({title:'Hapus semua data?',html:`<div class="prose"><p>Nama, progres dzikir, penanda Al-Qur'an, hitungan tasbih, dan semua pengaturan akan kembali ke awal.</p></div><div style="padding:4px 8px;display:grid;gap:10px"><button class="btn red" id="rsOk">Hapus data</button><button class="ghost" style="min-height:48px" id="rsNo">Batal</button></div>`,
     mount:r=>r.onclick=e=>{if(e.target.id==='rsNo')closeSheet();if(e.target.id==='rsOk'){try{localStorage.removeItem('si_state')}catch(x){}location.reload()}}});
@@ -1729,7 +1729,7 @@ function renderDonasi(){const _a=1;
    <p class="tr" style="margin:4px 0">“Siapa yang menunjukkan kepada kebaikan, maka ia mendapat pahala seperti orang yang melakukannya.”</p>
    <span class="src">HR. Muslim 1893</span>
    <p class="small" style="margin:12px 0 0">Tidak bisa berdonasi? Bagikan Semenit Islam kepada keluarga dan teman, itu juga bentuk dukungan.</p>
-   <button class="ghost" data-set="share" style="margin-top:10px">Salin ajakan berbagi</button>
+   <button class="btn" data-share="donasi" style="margin-top:12px">Bagikan ajakan ke teman</button>
   </div>`;
 }
 document.addEventListener('click',e=>{
@@ -1883,6 +1883,42 @@ document.addEventListener('click',async e=>{
     catch(x){toast((x&&x.message)||'Gagal menyimpan')}
     b.disabled=false;b.textContent='Tampilkan di daftar donatur'}
 });
+
+
+/* ---------- Bagikan aplikasi ---------- */
+const APP_URL=location.origin+location.pathname;
+function shareText(kind){
+  const base=`Assalamu'alaikum warahmatullah.
+
+Saya mau berbagi *Semenit Islam*, aplikasi muslim gratis tanpa iklan untuk ibadah harian sesuai sunnah:
+• Al-Qur'an 114 surat lengkap dengan latin, terjemahan, dan murottal per ayat
+• Jadwal sholat dan pengingat adzan
+• Dzikir pagi dan petang dengan penghitung
+• ${DALL.length}+ doa harian lengkap dengan sumber haditsnya
+• Tips dan nasihat para salaf
+
+Cukup semenit sehari, semoga Allah mudahkan untuk istiqamah.
+
+Buka di sini: ${APP_URL}
+Bisa dipasang di HP lewat menu "Tambahkan ke Layar Utama".`;
+  const don=`
+
+*Ikut mendukung?*
+Semenit Islam sedang mengumpulkan dana agar bisa hadir di App Store dan Play Store (akun developer Apple dan Google, server, dan audio murottal lengkap).
+Donasi: ${DON.bank} ${DON.no} a.n. ${DON.name}
+Detail dan konfirmasi: ${APP_URL}#donasi`;
+  const end=`
+
+"Siapa yang menunjukkan kepada kebaikan, maka ia mendapat pahala seperti orang yang melakukannya." (HR. Muslim 1893)`;
+  return base+(kind==='donasi'?don:'')+end;
+}
+async function shareApp(kind){
+  const text=shareText(kind);
+  if(navigator.share){try{await navigator.share({title:'Semenit Islam',text});return}catch(e){if(e&&e.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(text);toast('Ajakan dan link tersalin, tinggal tempel')}catch(e){
+    openSheet({title:'Salin ajakan',html:`<div style="padding:0 8px"><textarea class="shin" style="min-height:260px;font-weight:500" readonly>${esc(text)}</textarea><p class="small">Tekan lama teks di atas, pilih semua, lalu salin.</p></div>`})}
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-share]');if(b)shareApp(b.dataset.share)});
 
 /* ---------- Boot ---------- */
 $('qpRep').innerHTML=IREP;$('qpPrev').innerHTML=IPREV;$('qpNext').innerHTML=INEXT;$('qpX').innerHTML=IX;renderAtsar();
