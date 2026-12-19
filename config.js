@@ -6,5 +6,5 @@ window.SEMENIT_CONFIG = {
   supabaseUrl: "https://hjgzmczjjpmfpfxfmjfw.supabase.co",
   supabaseAnonKey: "sb_publishable_TVlzRfQhXUPs_RmBsfvXkg_YNutBV_G",
   /* ubah ke true setelah provider Google diaktifkan di Supabase */
-  googleEnabled: false
+  googleEnabled: true
 };
