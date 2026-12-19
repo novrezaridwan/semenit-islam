@@ -46,6 +46,13 @@ create policy "donor photos admin write" on storage.objects for all to authentic
   using (bucket_id = 'donors' and exists (select 1 from public.admins a where a.user_id = auth.uid()))
   with check (bucket_id = 'donors' and exists (select 1 from public.admins a where a.user_id = auth.uid()));
 
+-- 4b. Izin akses tabel untuk web app (project Supabase baru tidak memberikannya otomatis)
+grant usage on schema public to anon, authenticated;
+grant select on public.donors to anon, authenticated;
+grant insert, update, delete on public.donors to authenticated;
+grant select, insert, update, delete on public.user_state to authenticated;
+grant select on public.admins to authenticated;
+
 -- 5. Jadikan akun Anda admin (jalankan SETELAH Anda daftar di web app).
 --    Ganti emailnya dengan email akun Anda:
 -- insert into public.admins (user_id)
