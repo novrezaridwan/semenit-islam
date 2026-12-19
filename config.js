@@ -3,6 +3,6 @@
    anon key memang untuk dipakai di web (dibatasi oleh Row Level Security).
    JANGAN pernah menaruh service_role key di sini. */
 window.SEMENIT_CONFIG = {
-  supabaseUrl: "",
-  supabaseAnonKey: ""
+  supabaseUrl: "https://hjgzmczjjpmfpfxfmjfw.supabase.co",
+  supabaseAnonKey: "sb_publishable_TVlzRfQhXUPs_RmBsfvXkg_YNutBV_G"
 };
